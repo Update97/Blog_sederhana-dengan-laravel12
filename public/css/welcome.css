@@ -1,0 +1,177 @@
+/* Variabel Warna & Font */
+:root {
+    --bg-color: #ffffff;
+    --text-main: #1a1a1a;
+    --text-muted: #555555;
+    --accent: #2c3e50; /* Biru Gelap */
+    --accent-orange: #f97316;
+    --border: #e2e2e2;
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Header */
+.main-header {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+ 
+.nav-brand { font-size: 1.5rem; font-weight: 700; }
+.nav-brand span { color: var(--accent-orange); }
+.nav-brand a { text-decoration: none; color: black; font-size: 35px;}
+
+.top-nav {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-menu a, .link-login {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover { color: var(--text-main); }
+
+.btn-cta {
+    background: var(--accent-orange);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px; /* Kotak sedikit tumpul, bukan bulat total */
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+/* Hero Section */
+.hero-section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.hero-text h1 {
+    font-family: var(--font-serif);
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero-text p {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+}
+
+.btn-primary {
+    background: var(--text-main);
+    color: white;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 1rem;
+    border-radius: 4px;
+}
+
+.btn-secondary {
+    color: var(--text-main);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+/* Visual Abstrak (Pengganti Bunga) */
+.hero-visual {
+    display: flex;
+    justify-content: center;
+}
+
+.abstract-shape {
+    width: 300px;
+    height: 300px;
+    background: var(--accent);
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; /* Bentuk organik */
+    opacity: 0.1;
+    animation: morph 10s ease-in-out infinite;
+}
+
+@keyframes morph {
+    0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+/* Footer */
+.minimal-footer {
+    padding: 40px 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.minimal-footer .container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-nav a {
+    margin-left: 15px;
+    text-decoration: none;
+    color: var(--text-muted);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero-text h1 { font-size: 3rem; }
+    .nav-menu, .hero-visual { display: none; }
+    .hero-text p { margin: 0 auto 2.5rem; }
+}

@@ -1,0 +1,1 @@
+<h1>Kode OTP Anda adalah: {{ $otp }}</h1>

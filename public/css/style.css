@@ -1,0 +1,720 @@
+/* ==========================================================================
+   GLOBAL SETTINGS (Digunakan di semua file Blade)
+   ========================================================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary-dark: #2D3748;
+    --accent-orange: #f97316;
+    --accent-blue: #13d6cc;
+    --accent-orange-hover: #ea580c;
+    --bg-light: #f8fafc;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --navbar-height: 70px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   LAYOUT WRAPPER (Digunakan di app.blade.php / layout utama)
+   ========================================================================== */
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+@media (min-width: 768px) {
+    .main-wrapper {
+        flex-direction: row;
+    }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ==========================================================================
+   NAVBAR & SIDEBAR (Digunakan di komponen navigasi)
+   ========================================================================== */
+.navbar-custom {
+    background-color: var(--bg-light);
+    color: black;
+    padding: 0 2rem;
+    height: var(--navbar-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    width: 100%;
+}
+
+.nav-brand { font-size: 1.5rem; font-weight: 700; }
+.nav-brand span { color: var(--accent-orange); }
+.nav-brand a { text-decoration: none; color: black; }
+
+.nav-menu { display: none; list-style: none; gap: 2rem; }
+
+@media (min-width: 768px) {
+    .nav-menu { display: flex; }
+}
+
+.nav-link { text-decoration: none; color: white; transition: 0.3s; }
+.nav-link:hover { color: var(--accent-orange); }
+
+.btn-cv {
+    background: var(--accent-orange);
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-cv:hover { background: var(--text-main-hover); }
+
+.sidebar {
+    position: fixed;
+    top: var(--navbar-height);
+    left: -100%;
+    width: 280px;
+    height: calc(100vh - var(--navbar-height));
+    background: var(--bg-light);
+    z-index: 90;
+    transition: 0.3s;
+    overflow-y: auto;
+    border-right: 1px solid var(--border-color);
+    padding: 2rem 1.5rem;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+@media (min-width: 768px) {
+    .sidebar {
+        position: sticky;
+        top: 0;
+        left: 0;
+        width: 300px;
+        height: 100vh;
+    }
+}
+
+.profile-section { text-align: center; margin-bottom: 2rem; }
+.profile-img { 
+    width: 80px; height: 80px; border-radius: 50%; 
+    border: 3px solid var(--accent-orange); margin-bottom: 10px; 
+}
+
+.sidebar-label {
+    font-size: 0.75rem; font-weight: 800; color: var(--text-muted);
+    text-transform: uppercase; margin-top: 1.5rem; margin-bottom: 0.5rem;
+}
+
+.sidebar-menu { list-style: none; }
+.sidebar-link {
+    display: flex; justify-content: space-between;
+    padding: 0.5rem 0; color: var(--text-main); text-decoration: none;
+    border-bottom: 1px solid transparent; transition: 0.2s;
+}
+
+.sidebar-link:hover { color: var(--accent-orange); border-bottom-color: var(--border-color); }
+
+.tech-stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.tech-icon { width: 35px; background: white; padding: 5px; border-radius: 5px; border: 1px solid var(--border-color); }
+
+/* ==========================================================================
+   DASHBOARD PAGE (dashboard.blade.php)
+   ========================================================================== */
+.welcome-banner {
+    background: linear-gradient(to right, var(--primary-dark), #4a5568);
+    color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-orange);
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.dashboard-lower {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+
+.activity-feed {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+@media (max-width: 992px) {
+    .dashboard-lower {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   BLOG INDEX & PORTFOLIO GRID (blog/index.blade.php)
+   ========================================================================== */
+.content {
+    flex: 1;
+    padding: 2rem;
+    background: white;
+}
+
+.content-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--primary-dark);
+}
+
+.portfolio-grid {
+    display: flex; 
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: start;
+}
+
+/* Duplikasi grid untuk variasi halaman tertentu */
+.portfolio-grid-alt {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: white;
+    margin-bottom: 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: flex; 
+    flex-direction: column;
+    flex: 1 1 calc(33.33% - 1.5rem);
+    min-width: 300px;
+    text-align: left; 
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.card-img {
+    width: 100%;
+    height: 180px;
+    background-color: #edf2f7;
+    background-size: cover;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-tag {
+    font-size: 0.7rem;
+    background: #fff7ed;
+    color: var(--accent-orange);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+    color: var(--primary-dark);
+}
+
+.card-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-align: justify;
+    margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   BLOG DETAIL PAGE (blog/show.blade.php)
+   ========================================================================== */
+.detail-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: #f97316;
+    font-weight: 600;
+    margin-bottom: 15px;
+    transition: transform 0.2s;
+}
+
+.btn-back:hover {
+    transform: translateX(-5px);
+    color: #c2410c;
+}
+
+.blog-description {
+    text-align: justify;
+    line-height: 1.6;
+    color: #374151;
+    margin-bottom: 25px;
+}
+
+/* ==========================================================================
+   BLOG CREATE & EDIT (blog/create.blade.php & blog/edit.blade.php)
+   ========================================================================== */
+.form-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 3rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: justify;
+}
+
+.form-group label {
+    display: block;
+    text-align: justify;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.author-label {
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #4b5563;
+    margin-bottom: 8px;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-submit {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+    background: var(--accent-orange);
+    color: white;
+}
+
+.btn-update, .btn-unpublish {
+    background-color: #f97316;
+    color: white !important;
+}
+
+.btn-submit:hover {
+    background-color: #ea580c;
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   ABOUT ME PAGE (about.blade.php)
+   ========================================================================== */
+.about-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.about-hero {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+.about-text h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-dark);
+}
+
+.about-text p {
+    text-align: justify;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+.skills-section {
+    background: var(--bg-light);
+    padding: 2.5rem;
+    border-radius: 15px;
+    margin-bottom: 3rem;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.skill-item {
+    background: white;
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    font-weight: 600;
+}
+
+.timeline {
+    border-left: 2px solid var(--accent-orange);
+    padding-left: 2rem;
+    margin-left: 1rem;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -2.45rem;
+    top: 0.2rem;
+    width: 12px;
+    height: 12px;
+    background: var(--accent-orange);
+    border-radius: 50%;
+}
+
+@media (max-width: 768px) {
+    .about-hero { flex-direction: column; text-align: center; gap: 1.5rem; }
+}
+
+/* ==========================================================================
+   LOGIN PAGE (auth/login.blade.php)
+   ========================================================================== */
+.main-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  font-family: sans-serif;
+  background-repeat: no-repeat;
+  background-size:cover; 
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.floating-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-style: inherit;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.header p {
+  color: #9ca3af;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.input-underline {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #d1d5db;
+  border-radius: 0.35rem;
+  padding: 0.5rem 0;
+  outline: none;
+}
+
+.input-underline:focus ~ label, input:valid ~ label {
+  transform: translateY(-50%) scale(0.8);
+  background-color: #212121;
+  padding: 0 .2em;
+  border-bottom: 2px solid #000;
+}
+
+.form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.btn-black {
+  background-color: #000;
+  color: #fff;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 0.35rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.register-text {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  color: #111113;
+  text-decoration-line: none;
+}
+
+/* ==========================================================================
+   OTP VERIFICATION PAGE (auth/verify-otp.blade.php)
+   ========================================================================== */
+.otp-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.otp-card {
+    max-width: 400px;
+    width: 100%;
+    padding: 2rem;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    background-color: #ffffff;
+}
+
+.otp-title {
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.email-display {
+    color: #000;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.otp-input {
+    letter-spacing: 15px;
+    font-size: 24px;
+    text-align: center;
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    padding: 12px;
+    transition: all 0.3s ease;
+}
+
+.otp-input:focus {
+    border-color: #000;
+    box-shadow: none;
+    outline: none;
+}
+
+.btn-verify {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    width: 100%;
+    transition: background 0.3s ease;
+}
+
+.btn-verify:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+.resend-link {
+    color: #6c757d;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.resend-link span {
+    color: #000;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   FOOTER (komponen footer)
+   ========================================================================== */
+.main-footer {
+    background-color: var(--primary-dark);
+    color: #a0aec0;
+    padding: 3rem 2rem 1.5rem;
+    margin-top: auto;
+    border-top: 4px solid var(--accent-orange);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.footer-logo {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-logo h2 {
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.footer-logo span {
+    color: var(--accent-orange);
+}
+
+.footer-links {
+    display: flex;
+    gap: 3rem;
+}
+
+.footer-column h4 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-column ul li a {
+    color: #a0aec0;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+.footer-column ul li a:hover {
+    color: var(--accent-orange);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #4a5568;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-links {
+        justify-content: center;
+        gap: 2rem;
+    }
+}
